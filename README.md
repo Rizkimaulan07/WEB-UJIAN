@@ -1,5 +1,7 @@
 # Sistem Ujian SMK BPPI Baleendah
 
+[![CI](https://github.com/Rizkimaulan07/WEB-UJIAN/actions/workflows/ci.yml/badge.svg)](https://github.com/Rizkimaulan07/WEB-UJIAN/actions/workflows/ci.yml)
+
 Aplikasi ujian berbasis web untuk SMK BPPI Baleendah. Fase 2 memindahkan sumber kebenaran ujian ke server: soal, kunci jawaban, waktu, penilaian, pelanggaran, dan sesi disimpan di PostgreSQL. Browser hanya menampilkan data yang diizinkan dan mengantrekan jawaban saat koneksi bermasalah.
 
 Antarmuka sepenuhnya berbahasa Indonesia, responsif, mendukung mode terang/gelap, dan memakai logo resmi serta palet biru-kuning BPPI.
@@ -127,6 +129,86 @@ Server menyajikan `dist/` dan API dari port yang sama. Gunakan reverse proxy HTT
 Jangan commit berkas `.env`; `.gitignore` sudah mengecualikannya. Gunakan `.env.example` sebagai templat.
 
 Jika sebelumnya menjalankan versi SQLite, berkas `server/data/bppi.sqlite` tidak dibaca lagi. Database PostgreSQL diisi ulang dari seed resmi; arsipkan berkas SQLite lama bila masih diperlukan.
+
+## Hosting publik: GitHub + Render + Neon
+
+GitHub Pages **tidak dapat** menjalankan aplikasi ini karena Pages hanya menyajikan berkas statis. Server Express, sesi, penilaian, dan PostgreSQL harus berjalan di layanan full-stack. Repository GitHub tetap menjadi sumber kode dan pemicu deploy otomatis.
+
+Konfigurasi yang sudah disiapkan:
+
+- **Render** — `render.yaml`, web service Node paket gratis di region Singapura, HTTPS otomatis.
+- **Neon** — PostgreSQL gratis untuk produksi. Database gratis milik Render berhenti setelah 30 hari, jadi tidak dipakai di sini.
+- **GitHub Actions** — `.github/workflows/ci.yml` menjalankan lint, build, dan 23 smoke test dengan PostgreSQL setiap push/PR.
+
+```text
+HP / browser
+      │ HTTPS
+      ▼
+Render: ujian-bppi.onrender.com (Express + dist)
+      │ DATABASE_URL + SSL
+      ▼
+Neon PostgreSQL
+```
+
+### 1. Siapkan PostgreSQL di Neon
+
+1. Masuk ke [neon.com](https://neon.com), buat akun, lalu buat project baru (misalnya `ujian-bppi`).
+2. Buka **Connect** / **Connection string** dan salin URI PostgreSQL yang berbentuk:
+   `postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require`
+3. Simpan URI tersebut sebagai `DATABASE_URL`. Jangan commit ke Git dan jangan tulis di README.
+4. Neon gratis dapat tidur saat tidak dipakai, sehingga koneksi pertama setelah idle bisa lambat beberapa detik. Untuk ujian resmi, gunakan paket berbayar atau PostgreSQL milik sekolah.
+
+Skema tabel dan data seed dibuat otomatis saat server pertama kali terhubung. Tidak perlu menjalankan migrasi manual.
+
+### 2. Deploy dari GitHub ke Render
+
+1. Masuk ke [dashboard.render.com](https://dashboard.render.com) memakai akun GitHub.
+2. Pilih **New → Blueprint**, hubungkan repository `Rizkimaulan07/WEB-UJIAN`, branch `main`.
+3. Render membaca `render.yaml`. Saat diminta, isi:
+   - `DATABASE_URL` — URI Neon dari langkah 1, wajib menyertakan `sslmode=require`.
+   - `BPPI_SUPERVISOR_PIN` — PIN pengawas baru, minimal 6 digit. Jangan memakai `246810`.
+4. Klik **Apply** / **Deploy**. Build menjalankan `npm ci --include=dev && npm run build`, lalu start `npm start`.
+5. Tunggu status **Live**. Render memberi URL HTTPS seperti `https://ujian-bppi.onrender.com` (nama dapat berubah bila sudah dipakai).
+6. Buka `https://NAMA.onrender.com/api/health`. Respons sehat berbentuk:
+   `{"ok":true,"version":"0.3.0","database":"ok","demoMode":true,...}`
+
+Tombol pintas:
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Rizkimaulan07/WEB-UJIAN)
+
+Setiap push ke `main` memicu deploy otomatis. Jika ingin mencegah deploy saat CI gagal, aktifkan branch protection di GitHub dan wajibkan workflow **CI** lulus sebelum merge.
+
+> `BPPI_SUPERVISOR_PIN` hanya dipakai saat baris PIN pertama kali dibuat. Mengubah nilai di Render setelah database terisi **tidak** mengubah PIN yang tersimpan.
+
+### 3. Buka di HP
+
+1. Buka URL `https://NAMA.onrender.com` di Chrome atau Safari HP.
+2. Login memakai akun demo:
+   - Siswa: `2025001` / `bppi123`
+   - Guru: `dedi` / `guru123`
+   - Admin: `admin` / `admin123`
+3. Untuk simulasi, buka **Simulasi Ujian Cepat**, isi token `DEMO`, setujui aturan, lalu mulai.
+4. Uji sirine dengan berpindah tab, lalu masukkan PIN pengawas yang diisi saat deploy untuk membuka kunci.
+5. Suara sirine baru aktif setelah interaksi pertama (tombol mulai), dan volume tetap dikendalikan tombol fisik perangkat.
+
+Karena memakai HTTPS Render, cookie sesi `Secure` bekerja. Jangan membuka versi `http://` karena login akan gagal pada `NODE_ENV=production`.
+
+### 4. Batas paket gratis
+
+- Web service Render gratis **tidur setelah 15 menit tanpa trafik**. Permintaan pertama setelah tidur memerlukan sekitar 30–60 detik. Buka URL lebih awal sebelum ujian atau demo.
+- Database gratis Render **kedaluwarsa setelah 30 hari**; karena itu panduan ini memakai Neon.
+- Neon gratis memiliki batas penyimpanan/komputasi dan dapat autosuspend.
+- Bandwidth, jam build, dan jumlah layanan gratis Render terbatas.
+- Paket gratis cocok untuk demo dan uji coba di HP, **bukan untuk ujian resmi**. Untuk ujian sekolah, gunakan Render Starter + Neon berbayar, atau server sekolah, lalu siapkan cadangan otomatis.
+
+### 5. Sebelum dipakai ujian resmi
+
+1. Ganti seluruh akun, kata sandi, token ujian, dan PIN pengawas. Data seed ada di `server/data/*.json`; setelah database dibuat, kata sandi tersimpan sebagai hash dan tidak berubah hanya dengan mengubah seed. Gunakan database baru dengan seed yang sudah diubah, atau ubah baris `users`/`settings` secara terkontrol.
+2. Set `BPPI_DEMO=false` di Environment Render, lalu redeploy. Ini menyembunyikan akun demo dari halaman login, tetapi tidak menghapus akun tersebut.
+3. Hapus atau nonaktifkan ujian simulasi dan token demo.
+4. Simpan `DATABASE_URL` hanya di Environment Render dan manager sandi sekolah. Jangan pernah commit `.env`.
+5. Siapkan cadangan terjadwal dari Neon dengan `pg_dump` dan uji pemulihannya.
+6. Uji seluruh alur dari HP siswa: login, mulai, autosave, offline, pelanggaran, kunci PIN, submit, monitoring guru, dan CSV.
 
 ## Akun dan data demo
 
