@@ -130,14 +130,13 @@ Jangan commit berkas `.env`; `.gitignore` sudah mengecualikannya. Gunakan `.env.
 
 Jika sebelumnya menjalankan versi SQLite, berkas `server/data/bppi.sqlite` tidak dibaca lagi. Database PostgreSQL diisi ulang dari seed resmi; arsipkan berkas SQLite lama bila masih diperlukan.
 
-## Hosting publik: GitHub + Render + Neon
+## Hosting publik: GitHub + Render (paling gampang)
 
 GitHub Pages **tidak dapat** menjalankan aplikasi ini karena Pages hanya menyajikan berkas statis. Server Express, sesi, penilaian, dan PostgreSQL harus berjalan di layanan full-stack. Repository GitHub tetap menjadi sumber kode dan pemicu deploy otomatis.
 
 Konfigurasi yang sudah disiapkan:
 
-- **Render** — `render.yaml`, web service Node paket gratis di region Singapura, HTTPS otomatis.
-- **Neon** — PostgreSQL gratis untuk produksi. Database gratis milik Render berhenti setelah 30 hari, jadi tidak dipakai di sini.
+- **Render** — `render.yaml` membuat web service Node gratis **dan PostgreSQL gratis sekaligus**. Tidak perlu akun Neon dan tidak perlu menyalin connection string.
 - **GitHub Actions** — `.github/workflows/ci.yml` menjalankan lint, build, dan 23 smoke test dengan PostgreSQL setiap push/PR.
 
 ```text
@@ -145,42 +144,33 @@ HP / browser
       │ HTTPS
       ▼
 Render: ujian-bppi.onrender.com (Express + dist)
-      │ DATABASE_URL + SSL
+      │ DATABASE_URL otomatis
       ▼
-Neon PostgreSQL
+PostgreSQL Render (dibuat dari render.yaml)
 ```
 
-### 1. Siapkan PostgreSQL di Neon
+> **Batas penting:** PostgreSQL gratis Render hanya bertahan **30 hari**. Ini cara paling cepat untuk demo di HP. Untuk pemakaian lebih lama, upgrade database di Render (berbayar) atau pindah ke Neon. Data demo tetap bisa dibuat ulang dari seed, tetapi nilai ujian akan hilang saat database dihapus.
 
-1. Masuk ke [neon.com](https://neon.com), buat akun, lalu buat project baru (misalnya `ujian-bppi`).
-2. Buka **Connect** / **Connection string** dan salin URI PostgreSQL yang berbentuk:
-   `postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require`
-3. Simpan URI tersebut sebagai `DATABASE_URL`. Jangan commit ke Git dan jangan tulis di README.
-4. Neon gratis dapat tidur saat tidak dipakai, sehingga koneksi pertama setelah idle bisa lambat beberapa detik. Untuk ujian resmi, gunakan paket berbayar atau PostgreSQL milik sekolah.
+### 1. Deploy satu klik
 
-Skema tabel dan data seed dibuat otomatis saat server pertama kali terhubung. Tidak perlu menjalankan migrasi manual.
+1. Buka [dashboard.render.com](https://dashboard.render.com) dan masuk memakai akun GitHub.
+2. Buka tautan deploy berikut, atau pilih **New → Blueprint** lalu hubungkan repository `Rizkimaulan07/WEB-UJIAN` branch `main`.
 
-### 2. Deploy dari GitHub ke Render
+   [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Rizkimaulan07/WEB-UJIAN)
 
-1. Masuk ke [dashboard.render.com](https://dashboard.render.com) memakai akun GitHub.
-2. Pilih **New → Blueprint**, hubungkan repository `Rizkimaulan07/WEB-UJIAN`, branch `main`.
-3. Render membaca `render.yaml`. Saat diminta, isi:
-   - `DATABASE_URL` — URI Neon dari langkah 1, wajib menyertakan `sslmode=require`.
-   - `BPPI_SUPERVISOR_PIN` — PIN pengawas baru, minimal 6 digit. Jangan memakai `246810`.
-4. Klik **Apply** / **Deploy**. Build menjalankan `npm ci --include=dev && npm run build`, lalu start `npm start`.
-5. Tunggu status **Live**. Render memberi URL HTTPS seperti `https://ujian-bppi.onrender.com` (nama dapat berubah bila sudah dipakai).
+3. Render membaca `render.yaml` dan membuat dua resource:
+   - `ujian-bppi` — web service Node.
+   - `ujian-bppi-db` — PostgreSQL.
+4. Saat diminta, isi **`BPPI_SUPERVISOR_PIN`** dengan PIN pengawas baru, minimal 6 digit. Jangan memakai `246810`. Tidak ada `DATABASE_URL` yang perlu diisi karena sudah otomatis.
+5. Klik **Apply** / **Deploy**, lalu tunggu status **Live**. Build menjalankan `npm ci --include=dev && npm run build`, start `npm start`.
 6. Buka `https://NAMA.onrender.com/api/health`. Respons sehat berbentuk:
    `{"ok":true,"version":"0.3.0","database":"ok","demoMode":true,...}`
 
-Tombol pintas:
-
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Rizkimaulan07/WEB-UJIAN)
-
-Setiap push ke `main` memicu deploy otomatis. Jika ingin mencegah deploy saat CI gagal, aktifkan branch protection di GitHub dan wajibkan workflow **CI** lulus sebelum merge.
+Nama URL mengikuti dashboard Render; bila `ujian-bppi` sudah dipakai, Render dapat menambahkan akhiran. Setiap push ke `main` memicu deploy otomatis. Jika ingin mencegah deploy saat CI gagal, aktifkan branch protection di GitHub dan wajibkan workflow **CI** lulus sebelum merge.
 
 > `BPPI_SUPERVISOR_PIN` hanya dipakai saat baris PIN pertama kali dibuat. Mengubah nilai di Render setelah database terisi **tidak** mengubah PIN yang tersimpan.
 
-### 3. Buka di HP
+### 2. Buka di HP
 
 1. Buka URL `https://NAMA.onrender.com` di Chrome atau Safari HP.
 2. Login memakai akun demo:
@@ -193,21 +183,20 @@ Setiap push ke `main` memicu deploy otomatis. Jika ingin mencegah deploy saat CI
 
 Karena memakai HTTPS Render, cookie sesi `Secure` bekerja. Jangan membuka versi `http://` karena login akan gagal pada `NODE_ENV=production`.
 
-### 4. Batas paket gratis
+### 3. Batas paket gratis
 
-- Web service Render gratis **tidur setelah 15 menit tanpa trafik**. Permintaan pertama setelah tidur memerlukan sekitar 30–60 detik. Buka URL lebih awal sebelum ujian atau demo.
-- Database gratis Render **kedaluwarsa setelah 30 hari**; karena itu panduan ini memakai Neon.
-- Neon gratis memiliki batas penyimpanan/komputasi dan dapat autosuspend.
+- Web service Render gratis **tidur setelah 15 menit tanpa trafik**. Permintaan pertama setelah tidur memerlukan sekitar 30–60 detik. Buka URL lebih awal sebelum demo atau ujian.
+- PostgreSQL gratis Render **berhenti setelah 30 hari**. Untuk pemakaian lebih lama, upgrade database di Render atau pindah ke Neon.
 - Bandwidth, jam build, dan jumlah layanan gratis Render terbatas.
-- Paket gratis cocok untuk demo dan uji coba di HP, **bukan untuk ujian resmi**. Untuk ujian sekolah, gunakan Render Starter + Neon berbayar, atau server sekolah, lalu siapkan cadangan otomatis.
+- Paket gratis cocok untuk demo dan uji coba di HP, **bukan untuk ujian resmi**. Untuk ujian sekolah, gunakan database Render berbayar atau Neon berbayar, lalu siapkan cadangan otomatis.
 
-### 5. Sebelum dipakai ujian resmi
+### 4. Sebelum dipakai ujian resmi
 
 1. Ganti seluruh akun, kata sandi, token ujian, dan PIN pengawas. Data seed ada di `server/data/*.json`; setelah database dibuat, kata sandi tersimpan sebagai hash dan tidak berubah hanya dengan mengubah seed. Gunakan database baru dengan seed yang sudah diubah, atau ubah baris `users`/`settings` secara terkontrol.
 2. Set `BPPI_DEMO=false` di Environment Render, lalu redeploy. Ini menyembunyikan akun demo dari halaman login, tetapi tidak menghapus akun tersebut.
 3. Hapus atau nonaktifkan ujian simulasi dan token demo.
 4. Simpan `DATABASE_URL` hanya di Environment Render dan manager sandi sekolah. Jangan pernah commit `.env`.
-5. Siapkan cadangan terjadwal dari Neon dengan `pg_dump` dan uji pemulihannya.
+5. Siapkan cadangan terjadwal dengan `pg_dump` dan uji pemulihannya.
 6. Uji seluruh alur dari HP siswa: login, mulai, autosave, offline, pelanggaran, kunci PIN, submit, monitoring guru, dan CSV.
 
 ## Akun dan data demo
