@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Sistem ujian berbasis komputer SMK BPPI Baleendah. Tenang, tertib, dan terpantau."
+    />
+    <meta name="theme-color" content="#0e74ad" />
+    <title>Sistem Ujian — SMK BPPI Baleendah</title>
+    <script>
+      // Cegah kilatan tema terang saat halaman dimuat.
+      try {
+        var saved = JSON.parse(localStorage.getItem('bppi-settings') || '{}')
+        if (saved.state && saved.state.theme === 'dark') {
+          document.documentElement.classList.add('dark')
+          document.documentElement.style.colorScheme = 'dark'
+        }
+      } catch (error) {
+        /* abaikan penyimpanan yang rusak */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

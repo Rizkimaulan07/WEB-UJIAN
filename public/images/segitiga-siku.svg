@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" role="img" aria-label="Segitiga siku-siku dengan sisi tegak 8 sentimeter dan sisi alas 6 sentimeter">
+  <rect width="420" height="250" rx="18" fill="#f3f7f3"/>
+  <path d="M110 190h230v-170" fill="none" stroke="#b9c9bf" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M110 190 270 190 110 45Z" fill="#dcebe2" stroke="#0e5b49" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M252 190h-18v-18" fill="none" stroke="#0e5b49" stroke-width="3" stroke-linecap="round"/>
+  <text x="186" y="216" fill="#35564a" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">6 cm</text>
+  <text x="76" y="122" fill="#35564a" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle" transform="rotate(-56 76 122)">8 cm</text>
+  <text x="212" y="108" fill="#0e5b49" font-family="system-ui, sans-serif" font-size="18" font-weight="700" text-anchor="middle" transform="rotate(37 212 108)">? cm</text>
+</svg>

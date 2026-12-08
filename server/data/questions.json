@@ -1,0 +1,545 @@
+[
+  {
+    "id": "mtk-01",
+    "subjectId": "matematika",
+    "type": "multiple_choice",
+    "prompt": "Hasil dari 2³ × 2⁴ adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "2⁷"
+      },
+      {
+        "id": "b",
+        "text": "2¹²"
+      },
+      {
+        "id": "c",
+        "text": "4⁷"
+      },
+      {
+        "id": "d",
+        "text": "4¹²"
+      }
+    ],
+    "answer": "a",
+    "points": 5
+  },
+  {
+    "id": "mtk-02",
+    "subjectId": "matematika",
+    "type": "multiple_choice",
+    "prompt": "Bentuk sederhana dari (3x²y³)² adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "3x⁴y⁶"
+      },
+      {
+        "id": "b",
+        "text": "9x⁴y⁶"
+      },
+      {
+        "id": "c",
+        "text": "9x⁵y⁶"
+      },
+      {
+        "id": "d",
+        "text": "6x⁴y⁵"
+      }
+    ],
+    "answer": "b",
+    "points": 5
+  },
+  {
+    "id": "mtk-03",
+    "subjectId": "matematika",
+    "type": "multiple_choice",
+    "prompt": "Perhatikan gambar segitiga siku-siku berikut. Panjang sisi miring segitiga tersebut adalah ...",
+    "imageUrl": "/images/segitiga-siku.svg",
+    "imageAlt": "Segitiga siku-siku dengan sisi tegak 8 sentimeter dan sisi alas 6 sentimeter",
+    "options": [
+      {
+        "id": "a",
+        "text": "8 cm"
+      },
+      {
+        "id": "b",
+        "text": "10 cm"
+      },
+      {
+        "id": "c",
+        "text": "12 cm"
+      },
+      {
+        "id": "d",
+        "text": "14 cm"
+      }
+    ],
+    "answer": "b",
+    "points": 5
+  },
+  {
+    "id": "mtk-04",
+    "subjectId": "matematika",
+    "type": "multiple_choice",
+    "prompt": "Nilai x yang memenuhi persamaan 2x + 5 = 17 adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "5"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "7"
+      }
+    ],
+    "answer": "c",
+    "points": 5
+  },
+  {
+    "id": "mtk-05",
+    "subjectId": "matematika",
+    "type": "multiple_choice",
+    "prompt": "Gradien garis yang melalui titik (2, 3) dan (4, 7) adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "1/2"
+      },
+      {
+        "id": "b",
+        "text": "2"
+      },
+      {
+        "id": "c",
+        "text": "−2"
+      },
+      {
+        "id": "d",
+        "text": "4"
+      }
+    ],
+    "answer": "b",
+    "points": 5
+  },
+  {
+    "id": "mtk-06",
+    "subjectId": "matematika",
+    "type": "multiple_choice",
+    "prompt": "Diketahui f(x) = 2x² − 3x + 1. Nilai f(−1) adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "0"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "8"
+      }
+    ],
+    "answer": "c",
+    "points": 5
+  },
+  {
+    "id": "mtk-07",
+    "subjectId": "matematika",
+    "type": "multiple_choice",
+    "prompt": "Suku ke-10 dari barisan aritmetika 5, 9, 13, ... adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "37"
+      },
+      {
+        "id": "b",
+        "text": "39"
+      },
+      {
+        "id": "c",
+        "text": "41"
+      },
+      {
+        "id": "d",
+        "text": "45"
+      }
+    ],
+    "answer": "c",
+    "points": 5
+  },
+  {
+    "id": "mtk-08",
+    "subjectId": "matematika",
+    "type": "multiple_choice",
+    "prompt": "Rata-rata dari data 7, 8, 6, 9, dan 10 adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "7,5"
+      },
+      {
+        "id": "b",
+        "text": "8"
+      },
+      {
+        "id": "c",
+        "text": "8,5"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "answer": "b",
+    "points": 5
+  },
+  {
+    "id": "mtk-09",
+    "subjectId": "matematika",
+    "type": "true_false",
+    "prompt": "Nilai x dari persamaan 3x − 6 = 9 adalah 5.",
+    "options": [
+      {
+        "id": "benar",
+        "text": "Benar"
+      },
+      {
+        "id": "salah",
+        "text": "Salah"
+      }
+    ],
+    "answer": "benar",
+    "points": 5
+  },
+  {
+    "id": "mtk-10",
+    "subjectId": "matematika",
+    "type": "true_false",
+    "prompt": "Gradien garis y = 2x + 7 adalah 7.",
+    "options": [
+      {
+        "id": "benar",
+        "text": "Benar"
+      },
+      {
+        "id": "salah",
+        "text": "Salah"
+      }
+    ],
+    "answer": "salah",
+    "points": 5
+  },
+  {
+    "id": "mtk-11",
+    "subjectId": "matematika",
+    "type": "essay",
+    "prompt": "Diketahui sistem persamaan 2x + y = 8 dan x − y = 1. Tentukan nilai x dan y, lalu tuliskan langkah penyelesaiannya.",
+    "points": 25
+  },
+  {
+    "id": "mtk-12",
+    "subjectId": "matematika",
+    "type": "essay",
+    "prompt": "Sebuah taman berbentuk persegi panjang berukuran 12 m × 8 m. Di sekeliling taman akan dipasang lampu dengan jarak 4 m. Berapa banyak lampu yang dibutuhkan? Tuliskan langkah penyelesaianmu.",
+    "points": 25
+  },
+  {
+    "id": "bin-01",
+    "subjectId": "bahasa-indonesia",
+    "type": "multiple_choice",
+    "prompt": "Bacalah paragraf berikut!\n\nLiterasi digital bukan sekadar kemampuan menggunakan gawai. Literasi digital mencakup kecakapan menyaring informasi, memverifikasi sumber, dan menggunakan teknologi secara bertanggung jawab. Dengan kemampuan ini, pelajar dapat terhindar dari hoaks dan menjadi produktif di ruang digital.\n\nIde pokok paragraf tersebut adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cara menggunakan gawai dengan cepat."
+      },
+      {
+        "id": "b",
+        "text": "Kecakapan menyaring dan menggunakan informasi digital secara bertanggung jawab."
+      },
+      {
+        "id": "c",
+        "text": "Bahaya hoaks bagi pelajar."
+      },
+      {
+        "id": "d",
+        "text": "Manfaat gawai untuk hiburan."
+      }
+    ],
+    "answer": "b",
+    "points": 10
+  },
+  {
+    "id": "bin-02",
+    "subjectId": "bahasa-indonesia",
+    "type": "multiple_choice",
+    "prompt": "Kalimat yang paling efektif adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "Para siswa-siswa mengikuti ujian dengan tertib."
+      },
+      {
+        "id": "b",
+        "text": "Para siswa mengikuti ujian dengan tertib."
+      },
+      {
+        "id": "c",
+        "text": "Semua para siswa mengikuti ujian dengan tertib."
+      },
+      {
+        "id": "d",
+        "text": "Siswa-siswa semuanya mengikuti ujian tertib."
+      }
+    ],
+    "answer": "b",
+    "points": 10
+  },
+  {
+    "id": "bin-03",
+    "subjectId": "bahasa-indonesia",
+    "type": "multiple_choice",
+    "prompt": "Struktur teks eksposisi yang tepat adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "Orientasi, komplikasi, resolusi."
+      },
+      {
+        "id": "b",
+        "text": "Tesis, argumen, penegasan ulang."
+      },
+      {
+        "id": "c",
+        "text": "Pembuka, isi, penutup."
+      },
+      {
+        "id": "d",
+        "text": "Tujuan, langkah, penutup."
+      }
+    ],
+    "answer": "b",
+    "points": 10
+  },
+  {
+    "id": "bin-04",
+    "subjectId": "bahasa-indonesia",
+    "type": "multiple_choice",
+    "prompt": "Kalimat yang mengandung majas personifikasi adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "Wajahnya seperti bulan purnama."
+      },
+      {
+        "id": "b",
+        "text": "Angin malam berbisik di antara dedaunan."
+      },
+      {
+        "id": "c",
+        "text": "Ia berlari secepat kilat."
+      },
+      {
+        "id": "d",
+        "text": "Meja itu terbuat dari kayu jati."
+      }
+    ],
+    "answer": "b",
+    "points": 10
+  },
+  {
+    "id": "bin-05",
+    "subjectId": "bahasa-indonesia",
+    "type": "multiple_choice",
+    "prompt": "Sinonim dari kata \"krusial\" adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "Biasa"
+      },
+      {
+        "id": "b",
+        "text": "Penting"
+      },
+      {
+        "id": "c",
+        "text": "Ragu"
+      },
+      {
+        "id": "d",
+        "text": "Sulit"
+      }
+    ],
+    "answer": "b",
+    "points": 10
+  },
+  {
+    "id": "bin-06",
+    "subjectId": "bahasa-indonesia",
+    "type": "true_false",
+    "prompt": "Daftar pustaka disusun berdasarkan abjad nama penulis.",
+    "options": [
+      {
+        "id": "benar",
+        "text": "Benar"
+      },
+      {
+        "id": "salah",
+        "text": "Salah"
+      }
+    ],
+    "answer": "benar",
+    "points": 10
+  },
+  {
+    "id": "bin-07",
+    "subjectId": "bahasa-indonesia",
+    "type": "true_false",
+    "prompt": "Kata baku untuk \"analisa\" adalah \"analisis\".",
+    "options": [
+      {
+        "id": "benar",
+        "text": "Benar"
+      },
+      {
+        "id": "salah",
+        "text": "Salah"
+      }
+    ],
+    "answer": "benar",
+    "points": 10
+  },
+  {
+    "id": "bin-08",
+    "subjectId": "bahasa-indonesia",
+    "type": "essay",
+    "prompt": "Tuliskan satu paragraf argumentasi (3–4 kalimat) tentang pentingnya literasi digital bagi pelajar. Sertakan satu alasan dan satu contoh yang mendukung pendapatmu.",
+    "points": 30
+  },
+  {
+    "id": "sim-01",
+    "subjectId": "simulasi",
+    "type": "multiple_choice",
+    "prompt": "Hasil dari 12 × 8 adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "86"
+      },
+      {
+        "id": "b",
+        "text": "96"
+      },
+      {
+        "id": "c",
+        "text": "104"
+      },
+      {
+        "id": "d",
+        "text": "108"
+      }
+    ],
+    "answer": "b",
+    "points": 20
+  },
+  {
+    "id": "sim-02",
+    "subjectId": "simulasi",
+    "type": "multiple_choice",
+    "prompt": "Antonim dari kata \"sementara\" adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sebentar"
+      },
+      {
+        "id": "b",
+        "text": "Permanen"
+      },
+      {
+        "id": "c",
+        "text": "Sementara itu"
+      },
+      {
+        "id": "d",
+        "text": "Sekilas"
+      }
+    ],
+    "answer": "b",
+    "points": 20
+  },
+  {
+    "id": "sim-03",
+    "subjectId": "simulasi",
+    "type": "multiple_choice",
+    "prompt": "Harga 3 pulpen adalah Rp12.000. Harga 5 pulpen dengan jenis yang sama adalah ...",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rp16.000"
+      },
+      {
+        "id": "b",
+        "text": "Rp18.000"
+      },
+      {
+        "id": "c",
+        "text": "Rp20.000"
+      },
+      {
+        "id": "d",
+        "text": "Rp24.000"
+      }
+    ],
+    "answer": "c",
+    "points": 20
+  },
+  {
+    "id": "sim-04",
+    "subjectId": "simulasi",
+    "type": "true_false",
+    "prompt": "Air mendidih pada suhu 100°C pada tekanan udara 1 atm.",
+    "options": [
+      {
+        "id": "benar",
+        "text": "Benar"
+      },
+      {
+        "id": "salah",
+        "text": "Salah"
+      }
+    ],
+    "answer": "benar",
+    "points": 10
+  },
+  {
+    "id": "sim-05",
+    "subjectId": "simulasi",
+    "type": "essay",
+    "prompt": "Sebutkan dua hal yang perlu kamu lakukan sebelum memulai ujian.",
+    "points": 15
+  },
+  {
+    "id": "sim-06",
+    "subjectId": "simulasi",
+    "type": "essay",
+    "prompt": "Menurutmu, mengapa kejujuran penting dalam ujian? Jelaskan secara singkat.",
+    "points": 15
+  }
+]

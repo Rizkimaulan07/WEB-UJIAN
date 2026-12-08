@@ -1,0 +1,80 @@
+[
+  {
+    "id": "pts-matematika",
+    "title": "Penilaian Tengah Semester",
+    "subject": "Matematika",
+    "subjectCode": "MTK",
+    "teacher": "Dedi Kurniawan, S.Pd.",
+    "className": "XII RPL 1",
+    "durationMinutes": 60,
+    "token": "MTK2026",
+    "questionIds": [
+      "mtk-01",
+      "mtk-02",
+      "mtk-03",
+      "mtk-04",
+      "mtk-05",
+      "mtk-06",
+      "mtk-07",
+      "mtk-08",
+      "mtk-09",
+      "mtk-10",
+      "mtk-11",
+      "mtk-12"
+    ],
+    "description": "Ujian tengah semester Matematika untuk kelas XII RPL 1. Kerjakan seluruh soal secara mandiri dan teliti.",
+    "scheduleLabel": "Dibuka hari ini, 07:30–09:30",
+    "shuffleQuestions": true,
+    "shuffleOptions": true,
+    "maxViolations": 3
+  },
+  {
+    "id": "uh-bahasa-indonesia",
+    "title": "Ujian Harian",
+    "subject": "Bahasa Indonesia",
+    "subjectCode": "BIN",
+    "teacher": "Rina Marlina, S.Pd.",
+    "className": "XII RPL 1",
+    "durationMinutes": 45,
+    "token": "BIN2026",
+    "questionIds": [
+      "bin-01",
+      "bin-02",
+      "bin-03",
+      "bin-04",
+      "bin-05",
+      "bin-06",
+      "bin-07",
+      "bin-08"
+    ],
+    "description": "Ujian harian Bahasa Indonesia dengan materi teks eksposisi, kalimat efektif, dan literasi.",
+    "scheduleLabel": "Dibuka hari ini, 10:00–11:30",
+    "shuffleQuestions": false,
+    "shuffleOptions": true,
+    "maxViolations": 3
+  },
+  {
+    "id": "simulasi-cepat",
+    "title": "Simulasi Ujian Cepat",
+    "subject": "Simulasi",
+    "subjectCode": "SIM",
+    "teacher": "Tim Ujian BPPI",
+    "className": "XII RPL 1",
+    "durationMinutes": 5,
+    "token": "DEMO",
+    "questionIds": [
+      "sim-01",
+      "sim-02",
+      "sim-03",
+      "sim-04",
+      "sim-05",
+      "sim-06"
+    ],
+    "description": "Sesi singkat untuk mencoba seluruh alur ujian: layar penuh, timer, penyimpanan jawaban, pelanggaran, dan pengumpulan.",
+    "scheduleLabel": "Kapan saja",
+    "shuffleQuestions": false,
+    "shuffleOptions": false,
+    "maxViolations": 3,
+    "isDemo": true
+  }
+]

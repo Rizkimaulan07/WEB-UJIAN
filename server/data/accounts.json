@@ -1,0 +1,47 @@
+[
+  {
+    "id": "siswa-2025001",
+    "username": "2025001",
+    "nis": "2025001",
+    "name": "Aulia Rahma Putri",
+    "role": "siswa",
+    "className": "XII RPL 1",
+    "major": "Rekayasa Perangkat Lunak",
+    "password": "bppi123"
+  },
+  {
+    "id": "siswa-2025002",
+    "username": "2025002",
+    "nis": "2025002",
+    "name": "Bagas Pratama",
+    "role": "siswa",
+    "className": "XII RPL 1",
+    "major": "Rekayasa Perangkat Lunak",
+    "password": "bppi123"
+  },
+  {
+    "id": "siswa-2025003",
+    "username": "2025003",
+    "nis": "2025003",
+    "name": "Citra Lestari",
+    "role": "siswa",
+    "className": "XII RPL 1",
+    "major": "Rekayasa Perangkat Lunak",
+    "password": "bppi123"
+  },
+  {
+    "id": "guru-dedi",
+    "username": "dedi",
+    "name": "Dedi Kurniawan, S.Pd.",
+    "role": "guru",
+    "major": "Matematika",
+    "password": "guru123"
+  },
+  {
+    "id": "admin-bppi",
+    "username": "admin",
+    "name": "Admin BPPI",
+    "role": "admin",
+    "password": "admin123"
+  }
+]
